@@ -3079,6 +3079,12 @@ progress::-moz-progress-bar {
   }
 }
 
+/* Podczas przesuwania palcem szuflada idzie za nim bez opóźnienia. */
+.side-panel--drawer.is-dragging {
+  transition: none;
+  box-shadow: -12px 0 40px rgb(0 0 0 / 22%);
+}
+
 /* Właściwości fizyczne: logiczne liczyłyby się w pionowym trybie pisma zakładki. */
 .side-panel--drawer .side-panel__toggle {
   position: absolute;

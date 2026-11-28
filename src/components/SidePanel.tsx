@@ -1,8 +1,9 @@
-import { useId, useState, type ReactNode } from 'react';
+import { useId, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { LuX } from 'react-icons/lu';
 import { MorphIcon } from './MorphIcon';
 import { useMediaQuery } from '../hooks/useMediaQuery';
+import { useSwipeDrawer } from '../hooks/useSwipeDrawer';
 
 /** Od tej szerokości panel stoi obok arkusza / edytora (węższy ekran – wysuwa się z boku). */
 export const DOCKED_PANEL_QUERY = '(min-width: 1100px)';
@@ -44,6 +45,8 @@ interface SidePanelProps {
  * - Węższy ekran: wysuwa się z prawej krawędzi nad treścią (bez blokowania strony,
  *   żeby dało się zaznaczać komórki i uruchamiać zapytania) i domyślnie jest zsunięty.
  *
+ * Na ekranie dotykowym szufladę wysuwa przesunięcie palcem w lewo, a chowa – w prawo.
+ *
  * Zawartość jest zawsze zamontowana; zsunięta jest `inert` (niedostępna z klawiatury).
  */
 export function SidePanel({ title, badge, drawerOnly = false, footer, children }: SidePanelProps) {
@@ -60,9 +63,12 @@ export function SidePanel({ title, badge, drawerOnly = false, footer, children }
       saveDockedOpen(value);
     } else setDrawerOpen(value);
   };
+  const panelRef = useRef<HTMLElement>(null);
+  useSwipeDrawer(panelRef, !docked, open, setOpen);
 
   const panel = (
     <aside
+      ref={panelRef}
       className={`side-panel side-panel--${docked ? 'docked' : 'drawer'}`}
       data-open={open || undefined}
       aria-label={title}
