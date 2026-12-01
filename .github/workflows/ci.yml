@@ -121,7 +121,7 @@ jobs:
       # Klucz Gemini trafia wyłącznie do Workera jako sekret GEMINI_API_KEY.
       - id: deploy
         if: steps.check.outputs.enabled == 'true'
-        uses: cloudflare/wrangler-action@v3
+        uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}
